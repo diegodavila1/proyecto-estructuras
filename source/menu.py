@@ -1,4 +1,3 @@
-from formato import *
 
 class MenuReproductor:
     def __init__(self, reproductor):
@@ -10,7 +9,7 @@ class MenuReproductor:
         print("=" * 45)
         actual = self.reproductor.cancion_actual
         if actual:
-            print(f"▶ Reproduciendo: {stringCancion(actual)}")
+            print(f"▶ Reproduciendo: {actual}")
         else:
             print("⏹ Reproduciendo: Ninguna")
         print("-" * 45)

@@ -147,7 +147,10 @@ class Reproductor:
                 print("[!] Canción no encontrada en la lista.")
 
         elif op == "4":  # Cargar 10 canciones aleatorias por defecto
-            self.cargar_10_aleatorias()
+            if self.lista_reproduccion.size() == 0:
+                self.cargar_10_aleatorias()
+                return
+            print("\nLista no esta vacia!")
 
     def cargar_10_aleatorias(self):
 

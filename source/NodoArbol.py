@@ -9,6 +9,18 @@ class Nodo:
         self.izquierdo = None
         self.derecho = None
 
+    def get_dato(self):
+            return self.dato
+
+    def set_dato(self,x):
+        self.dato = x
+
+    def get_siguiente(self):
+        return self.siguiente
+
+    def set_siguiente(self, siguiente):
+        self.siguiente = siguiente
+
 
 class ArbolBinario:
     def __init__(self):

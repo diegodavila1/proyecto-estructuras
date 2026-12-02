@@ -6,6 +6,9 @@ class Nodo():
     def get_dato(self):
         return self.dato
 
+    def set_dato(self,x):
+        self.dato = x
+
     def get_siguiente(self):
         return self.siguiente
 
