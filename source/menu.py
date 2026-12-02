@@ -1,3 +1,5 @@
+from formato import *
+
 class MenuReproductor:
     def __init__(self, reproductor):
         self.reproductor = reproductor
@@ -8,7 +10,7 @@ class MenuReproductor:
         print("=" * 45)
         actual = self.reproductor.cancion_actual
         if actual:
-            print(f"▶ Reproduciendo: {actual.nombre} - {actual.artista} ({actual.duracion})")
+            print(f"▶ Reproduciendo: {stringCancion(actual)}")
         else:
             print("⏹ Reproduciendo: Ninguna")
         print("-" * 45)
@@ -78,16 +80,16 @@ class MenuReproductor:
         print("3. Cambiar orden de canciones")
         print("4. Cargar 10 canciones aleatorias por defecto")
         op = input("Seleccione opción: ").strip()
-        self.reproductor.gestionar_lista(op)
+        self.reproductor.gestionar_lista(op) #TODO hacer esto dentro de menu (esta demasiado abstracto para reproductor)
 
     def submenu_reproduccion(self):
         print("\n--- CONTROLES DE REPRODUCCIÓN ---")
         print("1. Reproducir / Seleccionar canción de la lista")
-        print("2. Siguiente canción (revisa Cola/Deque primero)")
+        print("2. Siguiente canción")
         print("3. Canción anterior")
         print("4. Activar/Desactivar repetir lista")
         op = input("Seleccione opción: ").strip()
-        self.reproductor.controlar_reproduccion(op)
+        self.reproductor.controlar_reproduccion(op) 
 
     def submenu_favoritos(self):
         print("\n--- FAVORITOS (CONJUNTO) ---")
@@ -96,14 +98,14 @@ class MenuReproductor:
         print("3. Mostrar favoritos")
         print("4. Reproducir lista de favoritos")
         op = input("Seleccione opción: ").strip()
-        self.reproductor.gestionar_favoritos(op)
+        self.reproductor.gestionar_favoritos(op) #TODO hacer esto dentro de menu (esta demasiado abstracto para reproductor)
 
     def submenu_historial(self):
         print("\n--- HISTORIAL (PILA) ---")
         print("1. Mostrar reproducidas recientemente")
         print("2. Consultar canción anterior")
         op = input("Seleccione opción: ").strip()
-        self.reproductor.gestionar_historial(op)
+        self.reproductor.gestionar_historial(op) 
 
     def submenu_ordenar(self):
         print("\n--- ORDENAR BIBLIOTECA ---")
