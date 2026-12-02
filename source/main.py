@@ -1,9 +1,7 @@
+from reproductor import Reproductor
 from menu import MenuReproductor
-from estructuras.Reproductor import Reproductor
-from baseDeDatos import getBiblioteca
 
-miReproductor = Reproductor(getBiblioteca)
-
-miMenu = MenuReproductor(miReproductor)
-
-miMenu.menu()
+if __name__ == "__main__":
+    app_reproductor = Reproductor()
+    interfaz = MenuReproductor(app_reproductor)
+    interfaz.menu()
