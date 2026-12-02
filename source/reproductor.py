@@ -205,6 +205,19 @@ class Reproductor:
             if actual == self.lista_reproduccion.frente:
                 break
 
+    def eliminar_lista_reproduccion(self):
+        if self.lista_reproduccion.empty():
+            print("[!] La lista de reproducción ya está vacía.")
+            return
+        confirmar = input("¿Seguro que deseas vaciar toda la lista de reproducción? (si/no): ").strip().lower()
+        if confirmar == "si":
+            self.lista_reproduccion = ListaCircularDoblemente()
+            self.nodo_actual_lista = None
+            self.cancion_actual = None
+            print("[*] Lista de reproducción eliminada.")
+        else:
+            print("[*] Operación cancelada.")        
+
     # ==========================================
     # 5. CONTROLES DE REPRODUCCIÓN
     # ==========================================

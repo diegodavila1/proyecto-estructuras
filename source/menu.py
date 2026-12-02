@@ -21,13 +21,14 @@ class MenuReproductor:
             print("2.  Buscar canción")
             print("3.  Crear / Gestionar lista de reproducción")
             print("4.  Mostrar lista de reproducción")
-            print("5.  Controles de reproducción")
-            print("6.  Agregar a cola")
-            print("7.  Agregar a siguiente (inmediato)")
-            print("8.  Favoritos")
-            print("9.  Historial")
-            print("10. Ordenar canciones")
-            print("11. Reproducción aleatoria (Toggle)")
+            print("5.  Eliminar lista de reproducción")
+            print("6.  Controles de reproducción")
+            print("7.  Agregar a cola")
+            print("8.  Agregar a siguiente ")
+            print("9.  Favoritos")
+            print("10. Historial")
+            print("11. Ordenar canciones")
+            print("12. Reproducción aleatoria ")
             print("0.  Salir")
             print("-" * 45)
 
@@ -42,25 +43,27 @@ class MenuReproductor:
             elif opcion == "4":
                 self.reproductor.mostrar_lista_reproduccion()
             elif opcion == "5":
-                self.submenu_reproduccion()
+                self.reproductor.eliminar_lista_reproduccion()
             elif opcion == "6":
-                self.reproductor.agregar_a_cola()
+                self.submenu_reproduccion()
             elif opcion == "7":
-                self.reproductor.agregar_a_siguiente()
+                self.reproductor.agregar_a_cola()
             elif opcion == "8":
-                self.submenu_favoritos()
+                self.reproductor.agregar_a_siguiente()
             elif opcion == "9":
-                self.submenu_historial()
+                self.submenu_favoritos()
             elif opcion == "10":
-                self.submenu_ordenar()
+                self.submenu_historial()
             elif opcion == "11":
+                self.submenu_ordenar()
+            elif opcion == "12":
                 self.reproductor.alternar_aleatorio()
             elif opcion == "0":
                 print("Saliendo del reproductor.")
                 break
             else:
                 print("\n[!] Opción no válida. Intente de nuevo.")
-
+                
     # --- SUBMENUS ---
 
     def submenu_busqueda(self):
