@@ -126,21 +126,3 @@ class ListaCircularDoblemente():
         return self.mostrar_izq_der()
 
 
-# ==========================================
-
-mi_lista = ListaCircularDoblemente()
-
-mi_lista.agregar_final(10)
-mi_lista.agregar_final(20)
-mi_lista.agregar_inicio(5)
-mi_lista.agregar_final(30)
-
-print(f"Lista normal (Izq a Der): {mi_lista}")
-print(f"Lista en reversa (Der a Izq): {mi_lista.mostrar_der_izq()}")
-
-mi_lista.eliminar_valor(20)
-print(f"Tras eliminar el 20: {mi_lista}")
-
-# Comprobacion de que el circulo esta cerrado
-print(f"El anterior al primero ({mi_lista.frente.get_dato()}) es: {mi_lista.frente.get_anterior().get_dato()} (Debe ser el último)")
-print(f"El siguiente del ultimo ({mi_lista.final.get_dato()}) es: {mi_lista.final.get_siguiente().get_dato()} (Debe ser el primero)")

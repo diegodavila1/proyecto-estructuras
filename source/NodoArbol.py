@@ -1,10 +1,14 @@
-from ClassFila import Cola
+from FilaNodos import Fila
+from ListaDoblemente import ListaDoblemente
+
 
 class Nodo:
-    def __init__(self, valor):
-        self.valor = valor
-        self.izquierdo = None  
-        self.derecho = None    
+    def __init__(self, clave, cancion):
+        self.clave = str(clave).lower().strip()  # Atributo de búsqueda (nombre, artista o álbum)
+        self.cancion = cancion                   
+        self.izquierdo = None
+        self.derecho = None
+
 
 class ArbolBinario:
     def __init__(self):
@@ -13,121 +17,55 @@ class ArbolBinario:
     def esta_vacio(self):
         return self.raiz is None
 
-    def insertar(self, valor):
+    def insertar(self, clave, cancion):
         if self.esta_vacio():
-            self.raiz = Nodo(valor)
+            self.raiz = Nodo(clave, cancion)
         else:
-            self._insertar_recursivo(self.raiz, valor)
+            self._insertar_recursivo(self.raiz, clave, cancion)
 
-    def _insertar_recursivo(self, nodo_actual, valor):
-        if valor < nodo_actual.valor:
+    def _insertar_recursivo(self, nodo_actual, clave, cancion):
+        clave_norm = str(clave).lower().strip()
+        if clave_norm < nodo_actual.clave:
             if nodo_actual.izquierdo is None:
-                nodo_actual.izquierdo = Nodo(valor)
+                nodo_actual.izquierdo = Nodo(clave_norm, cancion)
             else:
-                self._insertar_recursivo(nodo_actual.izquierdo, valor)
-        elif valor > nodo_actual.valor:
-            if nodo_actual.derecho is None:
-                nodo_actual.derecho = Nodo(valor)
-            else:
-                self._insertar_recursivo(nodo_actual.derecho, valor)
-
-    def buscar(self, valor):
-        return self._buscar_recursivo(self.raiz, valor)
-
-    def _buscar_recursivo(self, nodo_actual, valor):
-        if nodo_actual is None:
-            return False
-        if valor == nodo_actual.valor:
-            return True
-        elif valor < nodo_actual.valor:
-            return self._buscar_recursivo(nodo_actual.izquierdo, valor)
+                self._insertar_recursivo(nodo_actual.izquierdo, clave_norm, cancion)
         else:
-            return self._buscar_recursivo(nodo_actual.derecho, valor)
+            # Regla de colisión (>=): claves mayores o iguales van al subárbol derecho
+            if nodo_actual.derecho is None:
+                nodo_actual.derecho = Nodo(clave_norm, cancion)
+            else:
+                self._insertar_recursivo(nodo_actual.derecho, clave_norm, cancion)
 
-    def preorden(self):
-        print("Preorden:", end=" ")
-        self._preorden_recursivo(self.raiz)
-        print()
+    def buscar(self, clave):
+        """Retorna una ListaDoblemente con TODAS las canciones que coincidan con la clave."""
+        resultados = ListaDoblemente()
+        clave_norm = str(clave).lower().strip()
+        self._buscar_recursivo(self.raiz, clave_norm, resultados)
+        return resultados
 
-    def _preorden_recursivo(self, nodo):
-        if nodo is not None:
-            print(nodo.valor, end=" ")
-            self._preorden_recursivo(nodo.izquierdo)
-            self._preorden_recursivo(nodo.derecho)
-
-    def inorden(self):
-        print("Inorden:", end=" ")
-        self._inorden_recursivo(self.raiz)
-        print()
-
-    def _inorden_recursivo(self, nodo):
-        if nodo is not None:
-            self._inorden_recursivo(nodo.izquierdo)
-            print(nodo.valor, end=" ")
-            self._inorden_recursivo(nodo.derecho)
-
-    def postorden(self):
-        print("Postorden:", end=" ")
-        self._postorden_recursivo(self.raiz)
-        print()
-
-    def _postorden_recursivo(self, nodo):
-        if nodo is not None:
-            self._postorden_recursivo(nodo.izquierdo)
-            self._postorden_recursivo(nodo.derecho)
-            print(nodo.valor, end=" ")
-
-    def recorrido_por_niveles(self):
-        print("Niveles:", end=" ")
-        if self.esta_vacio():
-            print()
+    def _buscar_recursivo(self, nodo_actual, clave_norm, resultados):
+        if nodo_actual is None:
             return
 
-        cola = Cola()
-        cola.enqueue(self.raiz)
+        if clave_norm == nodo_actual.clave:
+            resultados.agregar_final(nodo_actual.cancion)
+            # Como los repetidos se insertan a la derecha, seguimos buscando en el subárbol derecho
+            self._buscar_recursivo(nodo_actual.derecho, clave_norm, resultados)
+        elif clave_norm < nodo_actual.clave:
+            self._buscar_recursivo(nodo_actual.izquierdo, clave_norm, resultados)
+        else:
+            self._buscar_recursivo(nodo_actual.derecho, clave_norm, resultados)
 
+    def recorrido_por_niveles(self):
+        if self.esta_vacio():
+            return
+        cola = Fila()
+        cola.enqueue(self.raiz)
         while not cola.is_empty():
             nodo_actual = cola.dequeue()
-            print(nodo_actual.valor, end=" ")
-
+            print(nodo_actual.cancion)
             if nodo_actual.izquierdo is not None:
                 cola.enqueue(nodo_actual.izquierdo)
             if nodo_actual.derecho is not None:
                 cola.enqueue(nodo_actual.derecho)
-
-
-# ==============================================================================
-print("\n")
-
-print("--- ARBOL DE LA FIGURA (A a G) ---")
-arbol_figura = ArbolBinario()
-arbol_figura.raiz = Nodo("A")
-arbol_figura.raiz.izquierdo = Nodo("B")
-arbol_figura.raiz.derecho = Nodo("C")
-arbol_figura.raiz.izquierdo.izquierdo = Nodo("D")
-arbol_figura.raiz.izquierdo.derecho = Nodo("E")
-arbol_figura.raiz.derecho.izquierdo = Nodo("F")
-arbol_figura.raiz.derecho.derecho = Nodo("G")
-
-
-arbol_figura.preorden()
-arbol_figura.inorden()
-arbol_figura.postorden()
-arbol_figura.recorrido_por_niveles()
-
-print("\n")
-
-
-print("\n--- ARBOL VACIO ---")
-arbol_vacio = ArbolBinario()
-print(f"¿Esta vacio? {arbol_vacio.esta_vacio()}")
-arbol_vacio.preorden()
-
-print("\n")
-
-print("\n--- NODO CON UN SOLO HIJO ---")
-arbol_un_hijo = ArbolBinario()
-arbol_un_hijo.insertar(10)
-arbol_un_hijo.insertar(5) # Solo hijo izquierdo
-arbol_un_hijo.recorrido_por_niveles()
-
