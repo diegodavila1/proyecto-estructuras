@@ -15,14 +15,14 @@ class Fila(): # FIFO (First In, First Out)
     def size(self):
         return self.contador
 
-    def enqueue(self, dato):
+    def enqueue_front(self, dato):
         nuevo_nodo = Nodo(dato)
         if self.empty():
             self.frente = nuevo_nodo
             self.final = nuevo_nodo
         else:
-            self.final.siguiente = nuevo_nodo
-            self.final = nuevo_nodo
+            nuevo_nodo.siguiente = self.frente
+            self.frente = nuevo_nodo
         self.contador += 1
 
     def dequeue(self):
